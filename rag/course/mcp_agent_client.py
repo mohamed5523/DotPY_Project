@@ -5,9 +5,11 @@ Use the MCP notes server from a LangGraph agent.
     pip install langchain-mcp-adapters langgraph langchain-openai
 """
 import asyncio
+
 from langchain_mcp_adapters.client import MultiServerMCPClient
-from langgraph.prebuilt import create_react_agent
 from langchain_openai import ChatOpenAI
+from langgraph.prebuilt import create_react_agent
+
 
 async def main():
     client = MultiServerMCPClient({

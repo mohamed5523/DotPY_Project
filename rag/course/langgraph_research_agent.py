@@ -4,13 +4,15 @@ Tiny research agent with LangGraph.
     pip install langgraph langchain-openai langchain-core
 Set OPENAI_API_KEY.
 """
-from typing import TypedDict, Annotated
-from langchain_openai import ChatOpenAI
-from langchain_core.messages import HumanMessage, AIMessage, ToolMessage, SystemMessage
+import math
+from typing import Annotated, TypedDict
+
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
-from langgraph.graph import StateGraph, END
+from langchain_openai import ChatOpenAI
+from langgraph.graph import END, StateGraph
 from langgraph.graph.message import add_messages
-import math, json
+
 
 # ------------------------------------------------------------------
 # 1. Tools

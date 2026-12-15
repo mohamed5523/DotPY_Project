@@ -24,8 +24,8 @@ jobs:
       # 3) Install the project's libraries + the tools we need
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
-          pip install ruff pytest
+          pip install -r backend/requirements.txt -r mcp_server/requirements.txt -r rag/requirements.txt
+          pip install ruff==0.17.7 pytest
 
       # 4) Lint: check code style and simple errors
       - name: Lint
@@ -33,4 +33,4 @@ jobs:
 
       # 5) Run the tests
       - name: Test
-        run: pytest
+        run: pytest tests

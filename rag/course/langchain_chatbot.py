@@ -5,10 +5,10 @@ Minimal LangChain chatbot with buffer memory and a JSON extractor chain.
 Set your key:  export OPENAI_API_KEY=...
 Or swap ChatOpenAI for any other provider.
 """
-from langchain_openai import ChatOpenAI
+from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.4)

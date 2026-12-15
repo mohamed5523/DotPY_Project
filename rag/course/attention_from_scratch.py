@@ -4,9 +4,11 @@ Scaled dot-product & multi-head attention from scratch in PyTorch.
 Then a minimal single-block Transformer encoder.
 """
 import math
+
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
+
 
 # ------------------------------------------------------------------
 # 1. Scaled dot-product attention

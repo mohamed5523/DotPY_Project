@@ -22,8 +22,8 @@ print(zshot("Transformers made large language models possible.", candidate_label
 # ------------------------------------------------------------------
 # 2. Manual: tokenizer + model
 # ------------------------------------------------------------------
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 model_name = "distilbert-base-uncased-finetuned-sst-2-english"
 tok = AutoTokenizer.from_pretrained(model_name)
@@ -41,7 +41,7 @@ print({labels[i]: probs[0, i].item() for i in range(len(labels))})
 # 3. Mini fine-tune — 20 lines, trains in seconds on CPU
 # ------------------------------------------------------------------
 from datasets import Dataset
-from transformers import TrainingArguments, Trainer
+from transformers import Trainer, TrainingArguments
 
 data = {
     "text": [

@@ -1,0 +1,9 @@
+# Ruff settings for the whole project (used by `ruff check .` on your PC and in CI)
+
+[lint]
+# Our apps catch any error on purpose, to show it to the student instead of crashing
+ignore = ["BLE001"]
+
+[lint.isort]
+# Our own modules: each service imports its files by name, so tell ruff they are ours
+known-first-party = ["agent", "config", "voice", "rag", "server"]
