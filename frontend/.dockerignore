@@ -1,0 +1,4 @@
+# files that must not go into the image
+Dockerfile
+.dockerignore
+__pycache__/

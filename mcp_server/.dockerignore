@@ -1,0 +1,6 @@
+# files that must not go into the image
+Dockerfile
+.dockerignore
+__pycache__/
+.pytest_cache/
+study_data.json

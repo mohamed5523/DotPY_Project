@@ -1,0 +1,61 @@
+# DotPy Study Buddy: 4 services, each built from its own folder (its own Dockerfile -> its own image).
+#
+#   browser --127.0.0.1:8501--> frontend --> backend --> rag   (Chroma + embeddings + course)
+#                               (Streamlit)  (agent) \-> mcp   (notes + flashcards)
+#
+#   frontend-net : frontend + backend
+#   backend-net  : backend + rag + mcp      (the frontend cannot reach rag or mcp)
+#
+#   docker compose up -d --build     # build the 4 images and start them -> http://localhost:8501
+#   docker compose down              # stop (the data stays in the volumes; add -v to delete it)
+
+name: dotpy-study-buddy
+
+services:
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:8501:8501"       # the only published port, and on this computer only
+    networks: [frontend-net]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: .env                  # GROQ_API_KEY (+ optional LANGSMITH_*, LLM_MODEL): only this service gets it
+    environment:
+      RAG_URL: http://rag:8001
+      MCP_URL: http://mcp:8002/mcp
+    networks: [frontend-net, backend-net]
+    depends_on:
+      rag:
+        condition: service_healthy
+      mcp:
+        condition: service_healthy
+    restart: unless-stopped
+
+  rag:
+    build: ./rag
+    volumes:
+      - rag-data:/data              # the Chroma database + the downloaded embedding models
+    networks: [backend-net]
+    restart: unless-stopped
+
+  mcp:
+    build: ./mcp_server
+    volumes:
+      - mcp-data:/data              # study_data.json: notes + flashcards
+    networks: [backend-net]
+    restart: unless-stopped
+
+networks:
+  frontend-net:
+  backend-net:
+
+volumes:
+  rag-data:
+  mcp-data:

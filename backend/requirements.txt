@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart        # file uploads in FastAPI
+httpx                   # calls to the RAG service
+langchain-groq
+langgraph
+langchain-mcp-adapters
+mcp>=1.24,<2
+ddgs                    # web search
+langsmith               # tracing + evaluation
+pytest

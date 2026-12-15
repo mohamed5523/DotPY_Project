@@ -1,0 +1,6 @@
+# files that must not go into the image (the Groq key comes at run time, never inside an image)
+Dockerfile
+.dockerignore
+__pycache__/
+.pytest_cache/
+.env

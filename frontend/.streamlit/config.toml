@@ -1,0 +1,8 @@
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#14B8A6"  # DotPy teal

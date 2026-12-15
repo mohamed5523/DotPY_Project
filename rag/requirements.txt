@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart        # file uploads in FastAPI
+langchain-chroma
+langchain-text-splitters
+fastembed               # local embeddings on the CPU
+pypdf
+python-pptx
+python-docx
+pytest

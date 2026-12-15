@@ -1,0 +1,7 @@
+.venv/
+.env
+chroma_db/
+study_data.json
+__pycache__/
+.pytest_cache/
+uploads/
