@@ -1,0 +1,36 @@
+# Workflow name, shown in the Actions tab
+name: CI
+
+# When it runs: on push or pull request to main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:                       # job name (this shows as the status check)
+    runs-on: ubuntu-latest    # GitHub gives us a fresh Linux machine
+
+    steps:
+      # 1) Download the repo code onto the machine
+      - uses: actions/checkout@v4
+
+      # 2) Install Python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 3) Install the project's libraries + the tools we need
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install ruff pytest
+
+      # 4) Lint: check code style and simple errors
+      - name: Lint
+        run: ruff check .
+
+      # 5) Run the tests
+      - name: Test
+        run: pytest
