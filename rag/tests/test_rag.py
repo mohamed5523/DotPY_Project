@@ -27,7 +27,7 @@ def test_uploaded_files_are_indexed_replaced_and_removed(tmp_path, monkeypatch):
     monkeypatch.setattr(rag, "embeddings", lambda collection: DeterministicFakeEmbedding(size=32))
     rag.get_store.cache_clear()
 
-    assert rag.add_file("rules.md", "The graduation project is due on 15 December.".encode()) == 1
+    assert rag.add_file("rules.md", b"The graduation project is due on 15 December.") == 1
     assert rag.list_files() == {"rules.md": 1}
     assert rag.search("deadline", rag.FILES).startswith("[rules.md]\n")
 

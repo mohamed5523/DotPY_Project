@@ -5,14 +5,13 @@ Minimal PDF RAG with LangChain + Chroma.
     pip install pypdf chromadb tiktoken
 Set OPENAI_API_KEY. Place any PDF next to this file as ‘doc.pdf’.
 """
-import os
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_chroma import Chroma
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 PDF = "doc.pdf"
 
@@ -34,9 +33,9 @@ retriever = vs.as_retriever(search_kwargs={"k": 3})
 # 5. Prompt with a strict instruction to cite
 prompt = ChatPromptTemplate.from_messages([
     ("system",
-     "You are a helpful assistant. Answer the question using ONLY the context below. "
-     "If unsure, say ‘I could not find that in the documents.’ "
-     "Cite chunk indexes like [1], [2]."),
+     ("You are a helpful assistant. Answer the question using ONLY the context below. "
+      "If unsure, say ‘I could not find that in the documents.’ "
+      "Cite chunk indexes like [1], [2].")),
     ("user", "Context:\n{context}\n\nQuestion: {question}"),
 ])
 

@@ -9,7 +9,11 @@ Run standalone with:
 Connect from Claude Desktop by adding to config:
     { "mcpServers": { "notes": { "command": "python", "args": ["mcp_notes_server.py"] } } }
 """
-import json, os, time, uuid
+import json
+import os
+import time
+import uuid
+
 from mcp.server.fastmcp import FastMCP
 
 DB = "notes.json"

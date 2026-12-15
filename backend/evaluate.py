@@ -18,13 +18,13 @@ from config import LLM_MODEL
 DATASET = "dotpy-study-buddy-golden"
 EXAMPLES = [  # (question, reference answer from the slides, must the answer cite the course?)
     ("What is the difference between LSTM and GRU?",
-     "LSTM has 3 gates plus a separate cell state (more expressive); GRU has 2 gates and no separate cell, "
-     "so it is faster with fewer parameters.", True),
+     ("LSTM has 3 gates plus a separate cell state (more expressive); GRU has 2 gates and no separate cell, "
+      "so it is faster with fewer parameters."), True),
     ("Why do we divide by the square root of d_k in scaled dot-product attention?",
      "The sqrt(d_k) scaling keeps the softmax stable: large dot products would saturate it.", True),
     ("What is LoRA?",
-     "LoRA freezes the base model and learns tiny low-rank adapters (< 1% of the parameters), "
-     "so fine-tuning is much cheaper.", True),
+     ("LoRA freezes the base model and learns tiny low-rank adapters (< 1% of the parameters), "
+      "so fine-tuning is much cheaper."), True),
     ("What chunk size does the RAG session suggest as a safe default?",
      "Fixed-size chunks with overlap: about 500 characters with 50 characters overlap.", True),
     ("What are the three MCP primitives?", "Tools, resources and prompts.", True),

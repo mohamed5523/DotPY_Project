@@ -7,11 +7,13 @@ Run:
     pip install torch torchtext==0.15.2  (or use the tf/keras version at the bottom)
     python sentiment_lstm.py
 """
-import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader, Dataset
-import random, re
+import random
+import re
 from collections import Counter
+
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, Dataset
 
 # ------------------------------------------------------------------
 # 1. Tiny toy dataset so the file runs anywhere (no downloads needed)
