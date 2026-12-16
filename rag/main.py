@@ -19,6 +19,7 @@ from fastapi import FastAPI, HTTPException, UploadFile
 import rag
 
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     rag.index_course()   # first start: download the embedding model and index course/
