@@ -12,6 +12,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
+
 from fastapi import FastAPI, HTTPException, UploadFile
 
 import rag
