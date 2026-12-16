@@ -6,7 +6,7 @@ RAG service (FastAPI): the only service that touches Chroma and the embedding mo
     POST   /files   (upload)                               -> {"chunks": N}
     DELETE /files?name=...
     
-
+#new comment 
     uvicorn main:app --port 8001
 """
 from contextlib import asynccontextmanager
